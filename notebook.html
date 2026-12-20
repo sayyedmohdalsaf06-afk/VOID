@@ -1,0 +1,83 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Orbit · SE Practical</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#211c39,transparent 60%),#0b0b11;color:#f6f4ff;font:16px/1.5 system-ui;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,700px);min-width:0}section,article{background:#15151eef;border:1px solid #343340;border-radius:20px;padding:clamp(18px,5vw,34px);margin:16px auto}#gate{max-width:420px;text-align:center;box-shadow:0 24px 90px #0006}svg{display:block;margin:auto}small{letter-spacing:4px;color:#bbabff;font:bold 12px monospace}h1{letter-spacing:-1px;margin:10px 0;font-size:30px}p,footer{color:#b4afc6;font-size:14px}label{display:block;text-align:left;font-size:14px;margin:18px 0 6px}input,textarea,button{background:#0e0e16;border:1px solid #393749;border-radius:10px;color:inherit;padding:12px;font:inherit;width:100%}textarea,pre{font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}button{cursor:pointer;width:auto;background:#242332;font-size:14px}button:hover{filter:brightness(1.2)}#editor button:first-of-type,#enter{background:#bcadff;color:#151128;font-weight:bold;margin:16px 0}#enter{width:100%}footer{font-size:13px}nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}strong{margin-right:auto}summary{cursor:pointer;color:#c7baff}article{padding:20px;overflow-wrap:anywhere}article p{color:white;font-size:17px;white-space:pre-wrap}#error{color:#ffaaaa}button:focus-visible,input:focus,textarea:focus{outline:2px solid #b695ff}
+</style>
+<main>
+<section id=gate>
+<svg width="112" height="88" viewBox="0 0 112 88"><defs><radialGradient id=g cx=".25" cy=".18" r=".8"><stop stop-color="#eeeaff"/><stop offset=".55" stop-color="#9980f6"/><stop offset="1" stop-color="#332464"/></radialGradient></defs><circle cx="56" cy="44" r="26" fill="url(#g)"/><ellipse cx="56" cy="44" rx="51" ry="12" transform="rotate(-25 56 44)" fill="none" stroke="#ccbeff"/><circle cx="92" cy="18" r="4" fill="white"/></svg>
+<small>ORBIT</small><h1>SE Practical</h1><p id=hint></p>
+<div id=login><label for=pw>Password</label><input id=pw type=password required minlength=8 placeholder="At least 8 characters"><button type=button id=enter>Create notebook →</button><div id=error role=alert>Download this file and open it in Chrome if the preview does not run.</div></div>
+<footer>Encrypted in this browser only. Keep your password and a backup. There’s no password reset.</footer>
+<details><summary>Restore backup (optional)</summary><input type=file id=file accept=".json"></details></section>
+<div id=desk hidden><nav><strong>◉ &nbsp; ORBIT</strong><button id=backup>Export backup</button><button id=lock>Lock</button></nav><h1>SE Practical</h1>
+<section><div id=editor>
+<label for=q>Question</label><textarea id=q rows=2 required placeholder="Paste a practical question"></textarea>
+<label for=a>Answer</label><textarea id=a rows=5 placeholder="Paste your answer or code"></textarea>
+<label for=m>Prompt</label><textarea id=m rows=2 placeholder="Optional practice prompt"></textarea>
+<button id=saveCard>Save card</button> <button id=clearCard>Clear</button></div></section>
+<input id=find type=search placeholder="Search practice cards" aria-label="Search cards"><div id=cards></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), enc=new TextEncoder(), rand=n=>crypto.getRandomValues(new Uint8Array(n)), slot='orbitSE1'
+let raw=null,key,salt,notes=[],edit=-1
+try{raw=localStorage.getItem(slot);$('error').textContent=''}
+catch{$('error').textContent='Storage blocked. Download the HTML and open it directly in Chrome.'}
+function setup(){
+let existing=raw||$('file').files.length
+$('hint').textContent=existing?'Unlock your practice cards.':'Create a password for your practice cards.'
+$('enter').textContent=existing?'Unlock →':'Create notebook →'
+$('pw').autocomplete=existing?'current-password':'new-password'
+}
+setup();$('file').onchange=setup
+async function save(list){
+let iv=rand(12),data=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(list))))
+let next=JSON.stringify({salt:[...salt],iv:[...iv],data:[...data]})
+if(localStorage.getItem(slot)!==raw)throw Error('Notebook changed in another tab. Reload first.')
+localStorage.setItem(slot,next);raw=next;notes=list
+}
+$('pw').onkeydown=e=>{if(e.key==='Enter')$('enter').click()}
+$('enter').onclick=async e=>{
+if($('pw').value.length<8){$('error').textContent='Enter at least 8 characters.';return}
+$('error').textContent='Opening…'
+e.preventDefault();$('enter').disabled=true
+try{
+let file=$('file').files[0],box=JSON.parse(file?await file.text():raw)
+if(file&&!box)throw Error()
+salt=box?new Uint8Array(box.salt):rand(16)
+let base=await crypto.subtle.importKey('raw',enc.encode($('pw').value),'PBKDF2',false,['deriveKey'])
+key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+let list=box?JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(box.iv)},key,new Uint8Array(box.data)))):[]
+if(file&&raw&&!confirm('Replace this browser’s notebook with the backup?'))return $('error').textContent=''
+if(file||!raw)await save(list);else notes=list
+$('pw').value='';$('gate').hidden=true;$('desk').hidden=false;render()
+}catch(err){$('error').textContent=err.name==='OperationError'?'Incorrect password or damaged backup.':'Unable to open here. Download the HTML and open it directly in Chrome with browser storage enabled. ('+err.name+')'}finally{$('enter').disabled=false}
+}
+$('lock').onclick=()=>{ $('editor').reset();$('find').value='';location.reload() }
+$('backup').onclick=()=>{let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));link.download='orbit-se.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)}
+$('clearCard').onclick=$('editor').reset=()=>{edit=-1;for(let id of ['q','a','m'])$(id).value=''}
+async function commit(list){
+try{await save(list);$('editor').reset();$('find').value='';render()}catch(err){alert('Unable to save. '+err.message)}
+}
+$('saveCard').onclick=e=>{
+e.preventDefault();let list=notes.slice(),card=['q','a','m'].map(id=>$(id).value)
+if(!card[0].trim())return $('q').focus()
+if(edit<0)list.unshift(card);else list[edit]=card
+commit(list)
+}
+$('find').oninput=render
+function render(){
+let root=$('cards');root.replaceChildren()
+function add(parent,tag,value=''){let el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+notes.forEach((card,i)=>{
+if(!card.join(' ').toLowerCase().includes($('find').value.toLowerCase()))return
+let row=add(root,'article'),bar=add(row,'nav')
+add(bar,'strong','Card '+(notes.length-i))
+add(bar,'button','Edit').onclick=()=>{edit=i;['q','a','m'].forEach((id,j)=>$(id).value=card[j]);$('q').focus()}
+add(bar,'button','Delete').onclick=()=>{if(confirm('Delete this card?'))commit(notes.filter((_,j)=>i!==j))}
+add(row,'p',card[0])
+if(card[2])add(row,'pre',card[2])
+let d=add(row,'details');add(d,'summary','Reveal answer');add(d,'pre',card[1]||'No answer saved.')
+})
+if(!root.childElementCount)add(root,'p',notes.length?'No matching cards.':'Your saved practice cards will appear here.')
+}
+</script></html>
