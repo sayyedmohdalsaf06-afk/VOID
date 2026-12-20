@@ -1,11 +1,34 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VOID · Software Engineering</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>VOID · Diagram revision</title>
 <style>
-*{box-sizing:border-box}body{background:#101115;color:#eeeff4;font:16px/1.65 system-ui;margin:0}main{width:min(940px,92%);margin:auto}header,nav,summary,footer{display:flex;align-items:center;gap:16px}header,footer{justify-content:space-between;padding:22px 0;color:#adadbe;font:13px monospace}header b{letter-spacing:5px;color:white;font-size:18px}header b:before{content:'◍';color:#b4a0ff;margin-right:10px}section{position:relative;overflow:hidden;background:linear-gradient(110deg,#29243d,#1e1b30);padding:clamp(22px,5vw,46px);border-radius:20px;border:1px solid #443b60}section svg{position:absolute;width:40%;right:-1%;top:0;height:100%}h1{position:relative;font-size:clamp(34px,5vw,54px);line-height:1.04;letter-spacing:-.05em;margin:16px 0}small,i{font:13px monospace;color:#bdaaff;letter-spacing:1px}nav{border-bottom:1px solid #36363f;margin:16px 0 24px;gap:24px}button,input{background:none;border:0;font:inherit;color:inherit;padding:12px 0}button{cursor:pointer;color:#b6b6c4}button[aria-pressed=true]{color:#c7b7ff;box-shadow:inset 0 -2px}input{border:1px solid #393944;width:100%;padding:12px 16px;border-radius:10px;background:#191a20;margin-bottom:14px}details{background:#191a20;border:1px solid #2e3038;border-radius:11px;margin:9px 0}summary{cursor:pointer;padding:18px;font-weight:500;line-height:1.45}summary:after{content:'+';margin-left:auto;color:#bdaaff;font:22px monospace}details[open] summary:after{content:'−'}summary:hover{color:#cebcff}article{padding:0 5% 16px;color:#d2d3dd;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#101115;padding:18px;border-radius:8px;font:14px/1.6 monospace}table{border-collapse:collapse}td,th{border:1px solid #494956;padding:8px;text-align:left}figure{margin:16px 0;overflow:auto;background:white;border-radius:10px}figure svg{display:block;margin:auto;max-width:none!important}a{color:#bfafff}@media(max-width:640px){nav{font-size:14px;gap:14px}section svg{opacity:.45;right:-10%}summary{font-size:15px;gap:9px;padding:14px}header{font-size:11px}article{font-size:15px}}
+*{box-sizing:border-box}body{margin:0;color:#eeeef2;background:radial-gradient(#26262b .8px,transparent 1px) 0 0/19px 19px,#0b0b0e;font:15px/1.65 system-ui;color-scheme:dark}
+header,summary,button,a,.bar{display:flex;align-items:center;gap:14px}
+header,aside{background:#101013;border-color:#29292e;border-style:solid;position:fixed;z-index:2}
+header{inset:0 0 auto;height:62px;border-width:0 0 1px;padding:0 22px;color:#aaaab3;font-size:13px}
+header b{letter-spacing:5px;color:white;font-size:17px}header svg{color:#b9a1ff}
+aside{inset:62px auto 0 0;width:237px;padding:34px 15px 18px;border-width:0 1px 0 0;display:flex;flex-direction:column}
+button,input,a{font:inherit;background:none;color:#b9b9c2;border:0;text-decoration:none;padding:11px 12px;border-radius:7px;cursor:pointer;font-size:14px}
+button:hover,a:hover,summary:hover{background:#ffffff08;color:white}header button{margin-left:auto;font-size:20px;padding:4px 10px}
+nav button{width:100%;margin:5px 0}nav span{margin-left:auto;font:12px monospace}nav svg,a svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5}
+[aria-pressed=true]{background:#292339;color:#cfbaff}a{margin-top:auto;border:1px solid #303036}
+small,i{font:11px monospace;letter-spacing:1.6px;color:#bda6ff}aside small{padding:0 12px 10px;color:#94949f}
+main{margin-left:237px;padding:100px 5vw 52px}section{max-width:1020px;margin:auto}
+.hero{position:relative;overflow:hidden;padding:33px;background:radial-gradient(ellipse at 86% 60%,#30264b,transparent 55%),#15141b;border:1px solid #34303f;border-radius:14px}
+.hero svg{position:absolute;right:0;top:0;height:100%;width:37%}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.12;margin:10px 0}h1,.hero div{position:relative}.hero div{color:#aaa8b6;font-size:14px}
+.bar{margin:26px 0 16px;justify-content:space-between}input{cursor:text;width:min(59%,320px);padding:10px 14px;border:1px solid #333339;background:#141417;color:white}
+details{border-radius:9px;background:#141417;border:1px solid #2b2b30;margin:9px 0;overflow:hidden}details[open]{border-color:#57496f}summary{cursor:pointer;padding:17px 20px;font-weight:500;line-height:1.5}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto;color:#aaa6b8}details[open] summary:after{content:'−'}i{background:#25212f;padding:6px;border-radius:5px}
+article{padding:0 4% 16px;color:#ceced6;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#0d0d10;padding:16px;font:14px/1.7 monospace;border-radius:8px}table{border-collapse:collapse}td,th{border:1px solid #39393e;padding:9px;text-align:left}figure{margin:16px 0;overflow:auto;background:#111;border:1px solid #333;border-radius:10px;padding:16px}figure svg{display:block;margin:auto;max-width:none!important;filter:grayscale(1) invert(1);mix-blend-mode:screen}aside[hidden]{display:none}aside[hidden]+main{margin:0}
+@media(prefers-reduced-motion:no-preference){summary,button,main{transition:all .2s ease}article{animation:fade .2s}@keyframes fade{from{opacity:0}}}
+@media(max-width:760px){main{margin:0;padding:80px 4vw 30px}aside{box-shadow:0 0 0 100vw #0008;z-index:1}header{padding:0 14px;gap:9px}.hero{padding:22px 16px}.hero svg{opacity:.4;width:50%;right:-12%}.hero div{max-width:70%}summary{padding:14px;gap:10px;font-size:14px}.bar{margin:16px 0}small{letter-spacing:1px}}
 </style>
-<main><header><b>VOID</b>S.E. CSE &nbsp; / &nbsp; 2026–27</header>
-<section><svg viewBox="0 0 350 220" aria-hidden="true"><defs><radialGradient id="p" cx=".25" cy=".2" r=".8"><stop stop-color="#eee5ff"/><stop offset=".5" stop-color="#9880ef"/><stop offset="1" stop-color="#322567"/></radialGradient></defs><g transform="translate(172 110) rotate(-24)" fill="none" stroke="#ad97ef"><ellipse rx="165" ry="53" opacity=".45"/><ellipse rx="143" ry="42"/><circle r="80" fill="url(#p)" stroke="none"/><path d="M-143 0 A143 42 0 0 0 143 0" stroke="white"/><circle cx="97" cy="-31" r="6" fill="white"/><circle cx="-133" cy="31" r="4" fill="#cabaff"/></g></svg><small> PRACTICAL STUDY GUIDE </small><h1>Software<br>Engineering</h1></section>
-<nav><button>Practicals</button><button>Spot questions</button><button>Prompts</button></nav>
-<input type=search placeholder="Search this section…" aria-label="Search this section"><div id=list>
+<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5H28L15 27Z M10 10H20L15 19Z"/></svg><b>VOID</b> / &nbsp; Revision workspace<button id=menu aria-label="Toggle sidebar" aria-controls=side>☰</button></header>
+<aside id=side><small>STUDY LIBRARY</small><nav>
+<button><svg viewBox="0 0 24 24"><path d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4M6 16v-4h12v4"/></svg>Practicals<span>15</span></button>
+<button><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-5 4V4M7 9h10M7 13h6"/></svg>Spot questions<span>06</span></button>
+<button><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h9"/></svg>Prompts<span>06</span></button></nav>
+<a href="notebook.html"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM9 3v18"/></svg>Local notebook ↗</a></aside>
+<main><section><div class=hero><svg aria-hidden=true viewBox="0 0 320 180" id=art></svg><small id=label>DIAGRAM REVISION</small><h1>Practicals</h1><div id=desc></div></div>
+<div class=bar><small id=count></small><input type=search aria-label="Search this section" placeholder="Search this section…"></div><div id=list>
+
 <details data-group="0"><summary><i>01</i>Draw a use case diagram for a library management system</summary><article><p>Draw a rectangle labelled <strong>Library Management System</strong>. Place the Member and Librarian outside it. Inside, draw an oval for each goal and connect it to the relevant actor with a solid line.</p>
 <table>
 <thead>
@@ -692,12 +715,22 @@ Avoid composite states, nested states, unnecessary conditions and advanced featu
 
 Question:
 [PASTE QUESTION HERE]</code></pre>
-</article></details></div><p hidden id=empty>No matches in this section.</p><footer>VOID · Revision library<a href="notebook.html">Local notebook</a></footer></main>
+</article></details></div><p hidden id=empty>No matches in this section.</p></section></main>
 <script>
-const tabs=[...document.querySelectorAll('button')],q=document.querySelector('input'),rows=[...document.querySelectorAll('details')]
+const side=document.querySelector('aside'), menu=document.querySelector('#menu'), mobile=matchMedia('(max-width:760px)')
+function sidebar(show){side.hidden=!show;menu.setAttribute('aria-expanded',show)}
+sidebar(!mobile.matches);mobile.onchange=()=>sidebar(!mobile.matches)
+menu.onclick=()=>sidebar(side.hidden)
+document.querySelector('main').onclick=()=>{if(mobile.matches)sidebar(false)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false)})
+for(let i=0;i<56;i++){
+let a=i*Math.PI/28
+document.querySelector('#art').insertAdjacentHTML('beforeend',`<ellipse cx="${161+77*Math.cos(a)}" cy="${90+46*Math.sin(a)}" rx="52" ry="36" transform="rotate(${i*3.215+35} ${161+77*Math.cos(a)} ${90+46*Math.sin(a)})" fill="none" stroke="#b49aff" stroke-width=".8" opacity="${.36+.29*Math.cos(a)}"/>`)
+}
+const tabs=[...document.querySelectorAll('nav button')],q=document.querySelector('input'),rows=[...document.querySelectorAll('details')]
 let group=0,lib
-function filter(){let count=0;for(let r of rows){r.hidden=r.dataset.group!=group||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)count++}document.querySelector('#empty').hidden=!!count}
-tabs.forEach((t,i)=>{t.onclick=()=>{group=i;q.value='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));filter()}})
+function filter(){let count=0;for(let r of rows){r.hidden=r.dataset.group!=group||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)count++}document.querySelector('#empty').hidden=!!count;document.querySelector('#count').textContent=count+' / '+[15,6,6][group]+' ITEMS'}
+tabs.forEach((t,i)=>{t.onclick=()=>{group=i;document.querySelector('h1').textContent=['Practicals','Spot questions','Prompts'][i];document.querySelector('#desc').textContent=['Sketch each diagram, then compare your work.','Review the symbols and explain each example.','Practice drawing with six diagram prompts.'][i];if(mobile.matches)sidebar(false);window.scrollTo(0,0);q.value='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));filter()}})
 q.oninput=filter;tabs[0].click()
 rows.forEach((r,i)=>r.ontoggle=async()=>{
 let pre=r.querySelector('pre.mermaid');if(!pre||!r.open||pre.dataset.busy)return
