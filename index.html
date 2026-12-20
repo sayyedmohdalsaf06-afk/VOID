@@ -4,30 +4,57 @@
 header,summary,button,a,.bar{display:flex;align-items:center;gap:14px}
 header,aside{background:#101013;border-color:#29292e;border-style:solid;position:fixed;z-index:2}
 header{inset:0 0 auto;height:62px;border-width:0 0 1px;padding:0 22px;color:#aaaab3;font-size:13px}
-header b{letter-spacing:5px;color:white;font-size:17px}header svg{color:#b9a1ff}
+header b{letter-spacing:5px;color:white;font-size:17px}header svg{color:#888888}
 aside{inset:62px auto 0 0;width:237px;padding:34px 15px 18px;border-width:0 1px 0 0;display:flex;flex-direction:column}
 button,input,a{font:inherit;background:none;color:#b9b9c2;border:0;text-decoration:none;padding:11px 12px;border-radius:7px;cursor:pointer;font-size:14px}
 button:hover,a:hover,summary:hover{background:#ffffff08;color:white}header button{margin-left:auto;font-size:20px;padding:4px 10px}
 nav button{width:100%;margin:5px 0}nav span{margin-left:auto;font:12px monospace}nav svg,a svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.5}
-[aria-pressed=true]{background:#292339;color:#cfbaff}a{margin-top:auto;border:1px solid #303036}
-small,i{font:11px monospace;letter-spacing:1.6px;color:#bda6ff}aside small{padding:0 12px 10px;color:#94949f}
+[aria-pressed=true]{background:#888888;color:#888888}a{margin-top:auto;border:1px solid #303036}
+small,i{font:11px monospace;letter-spacing:1.6px;color:#888888}aside small{padding:0 12px 10px;color:#94949f}
 main{margin-left:237px;padding:100px 5vw 52px}section{max-width:1020px;margin:auto}
-.hero{position:relative;overflow:hidden;padding:33px;background:radial-gradient(ellipse at 86% 60%,#30264b,transparent 55%),#15141b;border:1px solid #34303f;border-radius:14px}
-.hero svg{position:absolute;right:0;top:0;height:100%;width:37%}h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.12;margin:10px 0}h1,.hero div{position:relative}.hero div{color:#aaa8b6;font-size:14px}
+
+h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.055em;line-height:1.12;margin:10px 0}h1,.hero div{position:relative}.hero div{color:#aaa8b6;font-size:14px}
 .bar{margin:26px 0 16px;justify-content:space-between}input{cursor:text;width:min(59%,320px);padding:10px 14px;border:1px solid #333339;background:#141417;color:white}
-details{border-radius:9px;background:#141417;border:1px solid #2b2b30;margin:9px 0;overflow:hidden}details[open]{border-color:#57496f}summary{cursor:pointer;padding:17px 20px;font-weight:500;line-height:1.5}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto;color:#aaa6b8}details[open] summary:after{content:'−'}i{background:#25212f;padding:6px;border-radius:5px}
+details{border-radius:9px;background:#141417;border:1px solid #2b2b30;margin:9px 0;overflow:hidden}details[open]{border-color:#888888}summary{cursor:pointer;padding:17px 20px;font-weight:500;line-height:1.5}summary::-webkit-details-marker{display:none}summary:after{content:'＋';margin-left:auto;color:#aaa6b8}details[open] summary:after{content:'−'}i{background:#888888;padding:6px;border-radius:5px}
 article{padding:0 4% 16px;color:#ceced6;overflow-wrap:anywhere}pre{white-space:pre-wrap;background:#0d0d10;padding:16px;font:14px/1.7 monospace;border-radius:8px}table{border-collapse:collapse}td,th{border:1px solid #39393e;padding:9px;text-align:left}figure{margin:16px 0;overflow:auto;background:#111;border:1px solid #333;border-radius:10px;padding:16px}figure svg{display:block;margin:auto;max-width:none!important;filter:grayscale(1) invert(1);mix-blend-mode:screen}aside[hidden]{display:none}aside[hidden]+main{margin:0}
 @media(prefers-reduced-motion:no-preference){summary,button,main{transition:all .2s ease}article{animation:fade .2s}@keyframes fade{from{opacity:0}}}
-@media(max-width:760px){main{margin:0;padding:80px 4vw 30px}aside{box-shadow:0 0 0 100vw #0008;z-index:1}header{padding:0 14px;gap:9px}.hero{padding:22px 16px}.hero svg{opacity:.4;width:50%;right:-12%}.hero div{max-width:70%}summary{padding:14px;gap:10px;font-size:14px}.bar{margin:16px 0}small{letter-spacing:1px}}
+@media(max-width:760px){main{margin:0;padding:80px 4vw 30px}aside{box-shadow:0 0 0 100vw #0008;z-index:1}header{padding:0 14px;gap:9px}.hero{padding:22px 16px}.hero div{max-width:70%}summary{padding:14px;gap:10px;font-size:14px}.bar{margin:16px 0}small{letter-spacing:1px}}
+
+body{background-color:#121314;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px),linear-gradient(#ffffff06 1px,transparent 1px),linear-gradient(90deg,#ffffff06 1px,transparent 1px);background-size:60px 60px,60px 60px,12px 12px,12px 12px;font:15px/1.6 Arial,sans-serif;color:#dedede}
+.plain{background-image:none}
+header,aside,.tools{background:#1c1d1e;border-color:#393a3b;color:#ccc}
+header{height:46px;padding:0 16px}header b{letter-spacing:2px;font-size:15px}
+header svg,small,aside small,i,button,a{color:#c6c8ca}
+aside{top:46px;padding:24px 10px 14px;width:221px}
+nav button,a{border-radius:3px;padding:9px 10px}
+[aria-pressed=true]{background:#173c51;color:#c6e7fc}
+main{margin-left:221px;padding:46px 0 60px}
+.tools{position:sticky;top:46px;display:flex;align-items:center;gap:4px;padding:5px 16px;border-bottom:1px solid #393a3b;font-size:13px;z-index:1}
+.tools button{padding:3px 8px;border-radius:3px;font-size:17px}
+.tools #scale{font-size:13px}.tools span{margin-right:10px}
+.tools label{margin-left:auto;display:flex;align-items:center;gap:6px;cursor:pointer}
+#grid{width:15px;height:15px;accent-color:#a9d6fa;cursor:pointer}
+section{width:min(92%,920px);margin:34px auto}
+.hero{padding:0;color:#eee}.hero div{color:#bcbec0;font-size:14px;max-width:100%}
+h1{font-size:2em;letter-spacing:-.03em;margin:2px 0;line-height:1.3}
+.bar{margin:14px 0 10px}
+#search{border-radius:18px;background:#202122;border-color:#424344;padding:8px 14px;color:white}
+details{margin:0;border:1px solid #38393a;background:#1b1c1d;border-radius:0}
+details+details{border-top:0}details[open]{border-color:#434445}
+summary{font-size:1em;padding:12px 15px;gap:12px}
+summary:after{content:'⌄';color:#ccc}details[open] summary{background:#243744;color:#e3f2ff}
+i{background:transparent;padding:0 10px 0 0;border-right:1px solid #484a4b;color:#aaa}
+article{font-size:1em;color:#ddd}pre{background:#151617;font-size:.95em}
+@media(max-width:760px){main{margin:0}aside{z-index:2}header{z-index:3}section{margin:18px auto}summary{padding:12px 10px}small{letter-spacing:1px}}
 </style>
-<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5H28L15 27Z M10 10H20L15 19Z"/></svg><b>VOID</b> / &nbsp; Revision workspace<button id=menu aria-label="Toggle sidebar" aria-controls=side>☰</button></header>
+<header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5H28L15 27Z M10 10H20L15 19Z"/></svg><b>VOID</b> / &nbsp; Study guide<button id=menu aria-label="Toggle sidebar" aria-controls=side>☰</button></header>
 <aside id=side><small>STUDY LIBRARY</small><nav>
 <button><svg viewBox="0 0 24 24"><path d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4M6 16v-4h12v4"/></svg>Practicals<span>15</span></button>
 <button><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-5 4V4M7 9h10M7 13h6"/></svg>Spot questions<span>06</span></button>
 <button><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h9"/></svg>Prompts<span>06</span></button></nav>
 <a href="notebook.html"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM9 3v18"/></svg>Local notebook ↗</a></aside>
-<main><section><div class=hero><svg aria-hidden=true viewBox="0 0 320 180" id=art></svg><small id=label>DIAGRAM REVISION</small><h1>Practicals</h1><div id=desc></div></div>
-<div class=bar><small id=count></small><input type=search aria-label="Search this section" placeholder="Search this section…"></div><div id=list>
+<main><div class=tools><span>Reading size</span><button id=minus aria-label="Decrease reading size">−</button><button id=scale title="Reset reading size">100%</button><button id=plus aria-label="Increase reading size">+</button><label><input type=checkbox id=grid checked> Grid</label></div><section><div class=hero><small id=label>DIAGRAM REVISION</small><h1>Practicals</h1><div id=desc></div></div>
+<div class=bar><small id=count></small><input type=search id=search aria-label="Search this section" placeholder="Search this section…"></div><div id=list>
 
 <details data-group="0"><summary><i>01</i>Draw a use case diagram for a library management system</summary><article><p>Draw a rectangle labelled <strong>Library Management System</strong>. Place the Member and Librarian outside it. Inside, draw an oval for each goal and connect it to the relevant actor with a solid line.</p>
 <table>
@@ -723,11 +750,17 @@ sidebar(!mobile.matches);mobile.onchange=()=>sidebar(!mobile.matches)
 menu.onclick=()=>sidebar(side.hidden)
 document.querySelector('main').onclick=()=>{if(mobile.matches)sidebar(false)}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')sidebar(false)})
-for(let i=0;i<56;i++){
-let a=i*Math.PI/28
-document.querySelector('#art').insertAdjacentHTML('beforeend',`<ellipse cx="${161+77*Math.cos(a)}" cy="${90+46*Math.sin(a)}" rx="52" ry="36" transform="rotate(${i*3.215+35} ${161+77*Math.cos(a)} ${90+46*Math.sin(a)})" fill="none" stroke="#b49aff" stroke-width=".8" opacity="${.36+.29*Math.cos(a)}"/>`)
+let size=100
+function resize(n){
+ size=Math.min(140,Math.max(80,n))
+ document.querySelector('#scale').textContent=size+'%'
+ document.querySelector('section').style.fontSize=size+'%'
 }
-const tabs=[...document.querySelectorAll('nav button')],q=document.querySelector('input'),rows=[...document.querySelectorAll('details')]
+document.querySelector('#plus').onclick=()=>resize(size+10)
+document.querySelector('#minus').onclick=()=>resize(size-10)
+document.querySelector('#scale').onclick=()=>resize(100)
+document.querySelector('#grid').onchange=e=>document.body.classList.toggle('plain',!e.target.checked)
+const tabs=[...document.querySelectorAll('nav button')],q=document.querySelector('#search'),rows=[...document.querySelectorAll('details')]
 let group=0,lib
 function filter(){let count=0;for(let r of rows){r.hidden=r.dataset.group!=group||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)count++}document.querySelector('#empty').hidden=!!count;document.querySelector('#count').textContent=count+' / '+[15,6,6][group]+' ITEMS'}
 tabs.forEach((t,i)=>{t.onclick=()=>{group=i;document.querySelector('h1').textContent=['Practicals','Spot questions','Prompts'][i];document.querySelector('#desc').textContent=['Sketch each diagram, then compare your work.','Review the symbols and explain each example.','Practice drawing with six diagram prompts.'][i];if(mobile.matches)sidebar(false);window.scrollTo(0,0);q.value='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));filter()}})
