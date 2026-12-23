@@ -46,12 +46,14 @@ summary:after{content:'⌄';color:#ccc}details[open] summary{background:#243744;
 i{background:transparent;padding:0 10px 0 0;border-right:1px solid #484a4b;color:#aaa}
 article{font-size:1em;color:#ddd}pre{background:#151617;font-size:.95em}
 @media(max-width:760px){main{margin:0}aside{z-index:2}header{z-index:3}section{margin:18px auto}summary{padding:12px 10px}small{letter-spacing:1px}}
+.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;font:13px monospace;color:#ccc}.copy-code{background:#243744;border:1px solid #485b68;color:#e3f2ff;padding:6px 12px;border-radius:4px}.copy-code:hover{background:#304c60}.c-program{white-space:pre;overflow:auto;overflow-wrap:normal;tab-size:4;margin-top:8px}.copy-code:focus-visible{outline:2px solid #a9d6fa}
 </style>
 <header><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 5H28L15 27Z M10 10H20L15 19Z"/></svg><b>VOID</b> / &nbsp; Study guide<button id=menu aria-label="Toggle sidebar" aria-controls=side>☰</button></header>
 <aside id=side><small>STUDY LIBRARY</small><nav>
 <button><svg viewBox="0 0 24 24"><path d="M8 2h8v6H8zM2 16h8v6H2zM14 16h8v6h-8zM12 8v4M6 16v-4h12v4"/></svg>Practicals<span>15</span></button>
 <button><svg viewBox="0 0 24 24"><path d="M3 4h18v14H9l-5 4V4M7 9h10M7 13h6"/></svg>Spot questions<span>06</span></button>
-<button><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h9"/></svg>Prompts<span>06</span></button></nav>
+<button><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h9"/></svg>Prompts<span>06</span></button>
+<button><svg viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg>DSA Practicals<span>03</span></button></nav>
 </aside>
 <main><div class=tools><span>Reading size</span><button id=minus aria-label="Decrease reading size">−</button><button id=scale title="Reset reading size">100%</button><button id=plus aria-label="Increase reading size">+</button><label><input type=checkbox id=grid checked> Grid</label></div><section><div class=hero><small id=label>DIAGRAM REVISION</small><h1>Practicals</h1><div id=desc></div></div>
 <div class=bar><small id=count></small><input type=search id=search aria-label="Search this section" placeholder="Search this section…"></div><div id=list>
@@ -735,7 +737,257 @@ Avoid composite states, nested states, unnecessary conditions and advanced featu
 
 Question:
 [PASTE QUESTION HERE]</code></pre>
-</article></details></div><p hidden id=empty>No matches in this section.</p></section></main>
+</article></details>
+<details data-group="3"><summary><i>14</i>BFS and DFS — Adjacency Matrix (Combined)</summary><article><p>Complete Practical 14: enter the adjacency matrix once, display it, then perform BFS and DFS.</p><div class="code-toolbar"><span>bfs_dfs.c</span><button type="button" class="copy-code">Copy code</button></div><pre class="c-program" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int graph[10][10], visited[10];
+int n;
+
+void BFS(int start) {
+    int queue[10], front = 0, rear = 0;
+
+    for (int i = 0; i &lt; n; i++)
+        visited[i] = 0;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    printf("\nBFS Traversal: ");
+
+    while (front &lt; rear) {
+        int vertex = queue[front++];
+        printf("%d ", vertex);
+
+        for (int i = 0; i &lt; n; i++) {
+            if (graph[vertex][i] == 1 &amp;&amp; visited[i] == 0) {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+void DFS(int start) {
+    printf("%d ", start);
+    visited[start] = 1;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (graph[start][i] == 1 &amp;&amp; visited[i] == 0) {
+            DFS(i);
+        }
+    }
+}
+
+int main() {
+    int start;
+
+    printf("Enter number of vertices: ");
+    if (scanf("%d", &amp;n) != 1 || n &lt; 1 || n &gt; 10) {
+        printf("Invalid number of vertices\n");
+        return 1;
+    }
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            if (scanf("%d", &amp;graph[i][j]) != 1 ||
+                (graph[i][j] != 0 &amp;&amp; graph[i][j] != 1)) {
+                printf("Enter only 0 or 1\n");
+                return 1;
+            }
+        }
+    }
+
+    printf("\nAdjacency Matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            printf("%d ", graph[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("Enter starting vertex: ");
+    if (scanf("%d", &amp;start) != 1 || start &lt; 0 || start &gt;= n) {
+        printf("Invalid starting vertex\n");
+        return 1;
+    }
+
+    BFS(start);
+
+    for (int i = 0; i &lt; n; i++)
+        visited[i] = 0;
+
+    printf("\nDFS Traversal: ");
+    DFS(start);
+
+    printf("\n");
+    return 0;
+}
+</code></pre><p><strong>Sample input</strong> (4 vertices, matrix rows, starting vertex 0)</p><pre>4
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+0</pre><p><strong>Expected matrix and traversal output</strong></p><pre>Adjacency Matrix:
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+
+BFS Traversal: 0 1 2 3
+DFS Traversal: 0 1 3 2</pre></article></details>
+<details data-group="3"><summary><i>14A</i>Breadth First Search (BFS)</summary><article><p>Standalone BFS program using an array queue and an adjacency matrix.</p><div class="code-toolbar"><span>bfs.c</span><button type="button" class="copy-code">Copy code</button></div><pre class="c-program" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int graph[10][10], visited[10];
+int n;
+
+void BFS(int start) {
+    int queue[10], front = 0, rear = 0;
+
+    for (int i = 0; i &lt; n; i++)
+        visited[i] = 0;
+
+    queue[rear++] = start;
+    visited[start] = 1;
+
+    printf("\nBFS Traversal: ");
+
+    while (front &lt; rear) {
+        int vertex = queue[front++];
+        printf("%d ", vertex);
+
+        for (int i = 0; i &lt; n; i++) {
+            if (graph[vertex][i] == 1 &amp;&amp; visited[i] == 0) {
+                queue[rear++] = i;
+                visited[i] = 1;
+            }
+        }
+    }
+}
+
+int main() {
+    int start;
+
+    printf("Enter number of vertices: ");
+    if (scanf("%d", &amp;n) != 1 || n &lt; 1 || n &gt; 10) {
+        printf("Invalid number of vertices\n");
+        return 1;
+    }
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            if (scanf("%d", &amp;graph[i][j]) != 1 ||
+                (graph[i][j] != 0 &amp;&amp; graph[i][j] != 1)) {
+                printf("Enter only 0 or 1\n");
+                return 1;
+            }
+        }
+    }
+
+    printf("\nAdjacency Matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            printf("%d ", graph[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("Enter starting vertex: ");
+    if (scanf("%d", &amp;start) != 1 || start &lt; 0 || start &gt;= n) {
+        printf("Invalid starting vertex\n");
+        return 1;
+    }
+
+    BFS(start);
+
+    printf("\n");
+    return 0;
+}
+</code></pre><p><strong>Sample input</strong> (4 vertices, matrix rows, starting vertex 0)</p><pre>4
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+0</pre><p><strong>Expected matrix and traversal output</strong></p><pre>Adjacency Matrix:
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+
+BFS Traversal: 0 1 2 3</pre></article></details>
+<details data-group="3"><summary><i>14B</i>Depth First Search (DFS)</summary><article><p>Standalone DFS program using recursion and an adjacency matrix.</p><div class="code-toolbar"><span>dfs.c</span><button type="button" class="copy-code">Copy code</button></div><pre class="c-program" tabindex="0"><code>#include &lt;stdio.h&gt;
+
+int graph[10][10], visited[10];
+int n;
+
+void DFS(int start) {
+    printf("%d ", start);
+    visited[start] = 1;
+
+    for (int i = 0; i &lt; n; i++) {
+        if (graph[start][i] == 1 &amp;&amp; visited[i] == 0) {
+            DFS(i);
+        }
+    }
+}
+
+int main() {
+    int start;
+
+    printf("Enter number of vertices: ");
+    if (scanf("%d", &amp;n) != 1 || n &lt; 1 || n &gt; 10) {
+        printf("Invalid number of vertices\n");
+        return 1;
+    }
+
+    printf("Enter adjacency matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            if (scanf("%d", &amp;graph[i][j]) != 1 ||
+                (graph[i][j] != 0 &amp;&amp; graph[i][j] != 1)) {
+                printf("Enter only 0 or 1\n");
+                return 1;
+            }
+        }
+    }
+
+    printf("\nAdjacency Matrix:\n");
+    for (int i = 0; i &lt; n; i++) {
+        for (int j = 0; j &lt; n; j++) {
+            printf("%d ", graph[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("Enter starting vertex: ");
+    if (scanf("%d", &amp;start) != 1 || start &lt; 0 || start &gt;= n) {
+        printf("Invalid starting vertex\n");
+        return 1;
+    }
+
+    for (int i = 0; i &lt; n; i++)
+        visited[i] = 0;
+
+    printf("\nDFS Traversal: ");
+    DFS(start);
+
+    printf("\n");
+    return 0;
+}
+</code></pre><p><strong>Sample input</strong> (4 vertices, matrix rows, starting vertex 0)</p><pre>4
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+0</pre><p><strong>Expected matrix and traversal output</strong></p><pre>Adjacency Matrix:
+0 1 1 0
+1 0 0 1
+1 0 0 1
+0 1 1 0
+
+DFS Traversal: 0 1 3 2</pre></article></details>
+</div><p hidden id=empty>No matches in this section.</p></section></main>
 <script>
 const side=document.querySelector('aside'), menu=document.querySelector('#menu'), mobile=matchMedia('(max-width:760px)')
 function sidebar(show){side.hidden=!show;menu.setAttribute('aria-expanded',show)}
@@ -755,9 +1007,31 @@ document.querySelector('#scale').onclick=()=>resize(100)
 document.querySelector('#grid').onchange=e=>document.body.classList.toggle('plain',!e.target.checked)
 const tabs=[...document.querySelectorAll('nav button')],q=document.querySelector('#search'),rows=[...document.querySelectorAll('details')]
 let group=0,lib
-function filter(){let count=0;for(let r of rows){r.hidden=r.dataset.group!=group||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)count++}document.querySelector('#empty').hidden=!!count;document.querySelector('#count').textContent=count+' / '+[15,6,6][group]+' ITEMS'}
-tabs.forEach((t,i)=>{t.onclick=()=>{group=i;document.querySelector('h1').textContent=['Practicals','Spot questions','Prompts'][i];document.querySelector('#desc').textContent=['Sketch each diagram, then compare your work.','Review the symbols and explain each example.','Practice drawing with six diagram prompts.'][i];if(mobile.matches)sidebar(false);window.scrollTo(0,0);q.value='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));filter()}})
-q.oninput=filter;tabs[0].click()
+function filter(){let count=0;for(let r of rows){r.hidden=r.dataset.group!=group||!r.textContent.toLowerCase().includes(q.value.trim().toLowerCase());if(!r.hidden)count++}document.querySelector('#empty').hidden=!!count;document.querySelector('#count').textContent=count+' / '+[15,6,6,3][group]+' ITEMS'}
+tabs.forEach((t,i)=>{t.onclick=()=>{group=i;document.querySelector('h1').textContent=['Practicals','Spot questions','Prompts','DSA Practicals'][i];document.querySelector('#label').textContent=i===3?'C PROGRAMS':'DIAGRAM REVISION';document.querySelector('#desc').textContent=['Sketch each diagram, then compare your work.','Review the symbols and explain each example.','Practice drawing with six diagram prompts.','Practical 14 — copy a complete C program and run it in Code::Blocks.'][i];if(mobile.matches)sidebar(false);window.scrollTo(0,0);q.value='';tabs.forEach(x=>x.setAttribute('aria-pressed',x===t));filter()}})
+q.oninput=filter;tabs[location.hash === '#dsa' ? 3 : 0].click()
+document.querySelectorAll('.copy-code').forEach(button=>{
+ let resetTimer
+ button.addEventListener('click',async()=>{
+  const code=button.closest('article').querySelector('.c-program code')
+  try{
+   if(navigator.clipboard && navigator.clipboard.writeText){
+    await navigator.clipboard.writeText(code.textContent)
+   }else{
+    const area=document.createElement('textarea')
+    area.value=code.textContent;area.style.position='fixed';area.style.opacity='0'
+    document.body.append(area);area.select()
+    try{if(!document.execCommand('copy'))throw new Error('Copy failed')}finally{area.remove()}
+   }
+   button.textContent='Copied!'
+  }catch{
+   const range=document.createRange();range.selectNodeContents(code)
+   const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range)
+   button.textContent='Selected — press Ctrl+C or Cmd+C'
+  }
+  clearTimeout(resetTimer);resetTimer=setTimeout(()=>button.textContent='Copy code',2500)
+ })
+})
 rows.forEach((r,i)=>r.ontoggle=async()=>{
 let pre=r.querySelector('pre.mermaid');if(!pre||!r.open||pre.dataset.busy)return
 pre.dataset.busy=1
